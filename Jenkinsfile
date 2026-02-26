@@ -8,9 +8,22 @@ pipeline{
     stages {
         stage ('check') {
             steps{
-                
+                git 'https://github.com/ADirin/lectdemo_3009.git'
             }
 
+        }
+
+        stage ('build'){
+            steps{
+                bat 'mvn clean install'
+            }
+        }
+
+
+        stage ('Report'){
+            steps {
+                bat 'mvn jacoco:report'
+            }
         }
 
     }
